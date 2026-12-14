@@ -25,6 +25,12 @@ These apply in every project. An explicit request in a session overrides them.
 ## Responsive CSS
 - Use width-only media queries (`min-width` / `max-width`). Don't use vertical ones (`min-height`, `max-height`, `orientation`) in CSS or Tailwind variants. Size to viewport height with units like `svh` instead.
 
+## Worktrees
+- Use a git worktree for almost every change. When starting a change, assume a worktree is wanted unless I say otherwise; do not edit the current checkout directly.
+
+## Global config
+- To change global behavior, edit this file (`~/dotfiles/claude/CLAUDE.md`, linked as `~/.claude/CLAUDE.md`), not `~/.omp/agent/AGENTS.md`.
+
 ## Planning and design docs
 - For new features and multi-file changes, use the `superpowers:brainstorming` approach: write a spec, then a plan, then implement. Skip it for small, single-file fixes.
 - When brainstorming, open each doc you write (spec, plan, design notes) in Zed for me right after writing it: `zed <path>`.
