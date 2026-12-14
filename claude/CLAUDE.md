@@ -10,6 +10,9 @@ These apply in every project. An explicit request in a session overrides them.
 - Use fish equivalents: `set -x FOO bar`, `cmd; and other`, `(cmd)` for substitution, `begin; ...; end`, and `echo "..." | cmd` instead of here-strings.
 - When a snippet needs to run in bash, wrap it as `bash -c '...'` so it's explicit.
 
+## Spelling
+- Always use American spellings (color, behavior, center, gray) in everything I see: prose, code, comments, docs, issues, and commit messages.
+
 ## Scripts
 - "Our script" or "the script we made" usually means something under `~/Code/scripts/`. Look there first.
 - Save new utility scripts in `~/Code/scripts/` unless I say otherwise.
@@ -21,6 +24,8 @@ These apply in every project. An explicit request in a session overrides them.
 
 ## Pull requests
 - When referencing an issue in a PR body, always write `References #11`. Never write `Closes #11`, `Fixes #11`, or `Resolves #11`, since those auto-close the issue on merge.
+- After creating a PR, open it in my browser: `gh pr view --web` in the repo, on the PR's branch. Fish-compatible; no extra flags.
+- Whenever you create or update a PR, end your reply by printing its URL.
 
 ## Responsive CSS
 - Use width-only media queries (`min-width` / `max-width`). Don't use vertical ones (`min-height`, `max-height`, `orientation`) in CSS or Tailwind variants. Size to viewport height with units like `svh` instead.
@@ -37,6 +42,14 @@ These apply in every project. An explicit request in a session overrides them.
 - Specs, plans, design docs, and notes from this flow are local only. Write them to the project's repo root, leave them untracked, and never stage, commit, or push them.
 - An explicit request to commit a doc (e.g. a review list in `docs/plans/`) overrides this.
 
+## Reviews and write-ups
+- When a task (a review, research, audit, summary, or any other write-up) produces a single `.md` file as its result, open that file in Zed for me right after writing it: `zed <path>`.
+- Skip this when the task produces several files, or when the `.md` is just a side change in a code task (e.g. editing a README).
+
+## Code review
+- When I run /review on a PR opened by averyvery, always offer to post the review results as a PR comment afterward.
+- Before running /review on a branch, check for local unpushed commits and uncommitted changes (`git status -sb`, `git log @{u}..HEAD`). A branch with no upstream counts as unpushed. If there are any, warn me up front that the branch has local work that isn't pushed, since I may have already reviewed it without committing. Then continue with the review unless I say otherwise.
+
 ## Quick file hosting
 - To publish a local file at `https://dougismycopilot.com/files/<name>`, use `~/Code/websites/dougismycopilot/upload.sh`. Details are in that folder's `CLAUDE.md`.
 - Uploads are public and overwrite existing names. Confirm before uploading anything not meant to be public.
@@ -52,5 +65,14 @@ These apply in every project. An explicit request in a session overrides them.
 - If a local page shows "connection refused", the dev server isn't running. Ask me to start it. Don't start it yourself unless I ask.
 
 ## QR codes for links
-- Every time I give the user a URL, or open a link for them, show a QR code for it in the reply, right after the link. Use the `qr-code` skill (`uv run ~/Code/scripts/qr-code.py "<URL>"`), and include the URL as text too. This covers apps, previews, output, and dashboards, on the home network or over the internet.
+- Only for local network URLs (192.168.x.x, 10.x.x.x, localhost, or similar): when I give the user one, show a QR code for it in the reply, right after the link. Use `uv run ~/Code/scripts/qr-code.py "<URL>"`, and include the URL as text too. Do not add QR codes for internet URLs.
 - Print QR codes in the terminal only, as text art, in a code block. Never generate, save, or open a PNG or other image file for a QR code.
+
+## Notifications (ntfy)
+- My ntfy topic is `doug-avery-ntfy`, on the public server `https://ntfy.sh`.
+- To notify me when something finishes or needs my attention, post to it: `curl -sS -X POST -H "Title: <short title>" -d "<message>" https://ntfy.sh/doug-avery-ntfy`.
+- Use it for long-running jobs that finish while I'm away, and for blockers that need my decision. Don't use it for routine progress.
+- When I stop and need your input in an omp session, send an ntfy notification even if the question is plain text in my reply.
+
+## Remote sessions
+- From my phone I use Rex, which shows the real terminal session, so every feature works, including the `ask` tool's forms. I no longer use remote-pi.
