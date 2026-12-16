@@ -2,6 +2,10 @@
 export PATH="$PATH:/Users/dougavery/.docker/bin"
 # End of Docker Desktop section.
 
+# >>> lig pre >>>
+eval ('/opt/homebrew/opt/lig/bin/lig' init fish pre | string collect)
+# <<< lig pre <<<
+
 # dvorak party
 alias g 'git'
 alias gac 'git status; and git add --all; and git commit -m'
@@ -29,9 +33,11 @@ set --universal nvm_default_version v26.12.1
 fish_add_path ~/.local/bin
 fish_add_path ~/.fly/bin
 
-# cd ~/Code
-cd ~/Code/treering-character-extraction
+cd ~/Code
 
 # Ctrl+G opens the prompt in Zed. --wait makes the editor block until the file is closed.
 set -gx EDITOR "zed --wait"
 set -gx VISUAL "zed --wait"
+# >>> lig post >>>
+eval ('/opt/homebrew/opt/lig/bin/lig' init fish post | string collect)
+# <<< lig post <<<

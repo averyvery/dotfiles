@@ -39,8 +39,6 @@ These apply in every project. An explicit request in a session overrides them.
 ## Planning and design docs
 - For new features and multi-file changes, use the `superpowers:brainstorming` approach: write a spec, then a plan, then implement. Skip it for small, single-file fixes.
 - When brainstorming, open each doc you write (spec, plan, design notes) in Zed for me right after writing it: `zed <path>`.
-- Specs, plans, design docs, and notes from this flow are local only. Write them to the project's repo root, leave them untracked, and never stage, commit, or push them.
-- An explicit request to commit a doc (e.g. a review list in `docs/plans/`) overrides this.
 
 ## Reviews and write-ups
 - When a task (a review, research, audit, summary, or any other write-up) produces a single `.md` file as its result, open that file in Zed for me right after writing it: `zed <path>`.
@@ -56,6 +54,10 @@ These apply in every project. An explicit request in a session overrides them.
 
 ## Screenshots
 - For screenshots of Viget Craft/Astro projects, use the existing tool before writing any browser code: `~/Code/scripts/viget-craft-astro/screenshots/shots.mjs`. Point it at a dev server with `--base=<origin>` (or `SHOTS_BASE_URL`); it defaults to `http://localhost:4321`.
+
+## Images I'm meant to see
+- When you output images for me to look at (screenshots, renders, comparison shots), open their folder in Finder and open the images in Preview: `open -R <file>` for one file, `open <folder>` for the folder, and `open -a Preview <files...>` for the images. Fish-compatible; no extra flags.
+- Do this in addition to any `<img>` or inline reference in your reply, not instead of it.
 
 ## Browser (Pi Bridge)
 - Pi Bridge gives Pi access to my own Chrome through the `pi-browser-bridge__browser_*` MCP tools. Use them to see or drive pages in my signed-in browser, such as `http://localhost:5174/...`.
