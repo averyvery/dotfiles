@@ -33,6 +33,10 @@ set --universal nvm_default_version v26.12.1
 fish_add_path ~/.local/bin
 fish_add_path ~/.fly/bin
 
+# .NET SDK (user-local install at ~/.dotnet; Godot's C# build needs it)
+fish_add_path ~/.dotnet
+set -gx DOTNET_ROOT ~/.dotnet
+
 cd ~/Code
 
 # Ctrl+G opens the prompt in Zed. --wait makes the editor block until the file is closed.

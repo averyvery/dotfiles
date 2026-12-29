@@ -44,3 +44,9 @@ pnpm-debug.log*
 # Claude: personal per-project instructions
 CLAUDE.local.md
 
+
+# Private docs (per-project wayfinder notes)
+docs/private/wayfinder/
+
+# omp: per-project settings (e.g. account policy)
+.omp/
